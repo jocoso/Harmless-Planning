@@ -1,227 +1,290 @@
-# HARMLESS PLANNING
-## THE FIGHTER'S HANDBOOK
 
-**A Gamified Productivity Framework for Personal Development and Objective Completion**
+# Academic Persona — Attack Specialization
 
-`PLAYER EDITION` · `CORE SYSTEM` · `FIRST EDITION`
+> **System Design Document · Prototype 01**
 
----
-<img width="4000" height="3011" alt="image" src="https://github.com/user-attachments/assets/e6ceffa9-0287-426f-87e9-93c23a486716" />
-
-
-## Overview
-
-Harmless Planning is a productivity framework inspired by traditional fighting games.
-
-It transforms everyday activities, personal objectives, and larger projects into structured encounters.
-
-Users select fighters representing different productivity methodologies, build movesets from individual skills, execute attacks, and track progress toward completing objectives.
-
-The framework combines productivity, personal development, task management, and game mechanics into a unified system.
-
-## Core Concept
-
-The system revolves around three fundamental elements:
-
-| Element | Description |
-|---|---|
-| **PLAYER 1** | The user performing the work. |
-| **PLAYER 2** | The objective or challenge being completed. |
-| **THE FIGHT** | The actions performed to complete the objective. |
-
-### Core Gameplay Loop
-
-1. Define an objective.
-2. Select a fighter.
-3. Choose a fighting style.
-4. Build or select a moveset.
-5. Execute skills and combos.
-6. Track progress.
-7. Complete the objective.
+A repeatable execution system designed to help individuals complete demanding intellectual tasks requiring sustained concentration, learning, and research.
 
 ---
 
-# Core Systems
+## Table of Contents
 
-## 1. Fighter System
+- [1. Concept Overview](#1-concept-overview)
+- [2. System Architecture](#2-system-architecture)
+- [3. Action Grid](#3-action-grid)
+- [4. Coordinate Identification System](#4-coordinate-identification-system)
+- [5. Bridge Grid](#5-bridge-grid)
+- [6. Iteration Lifecycle](#6-iteration-lifecycle)
+- [7. Practical Application](#7-practical-application)
+- [8. Interruption and Resumption](#8-interruption-and-resumption)
+- [9. Design Principles](#9-design-principles)
+- [10. Prototype Summary](#10-prototype-summary)
 
-Fighters represent different productivity methodologies.
+---
 
-Each fighter has:
+## 1. Concept Overview
 
-- A unique identity.
-- A productivity philosophy.
-- Six core attributes.
-- A specialised approach to problem-solving.
-- Normal attacks.
-- Special moves.
-- Defensive abilities.
-- Signature techniques.
-- Strengths and limitations.
+The **Attack Specialization** is a repeatable execution system designed to help an individual complete demanding intellectual tasks.
 
-### The Nine Fighters
+It operates through a configurable sequence of actions connected by mandatory transition events, allowing the individual to adapt their approach as the task evolves.
 
-| Fighter | Specialisation | Core Philosophy |
+### Core Principle
+
+Progress through repeated, purposeful iterations rather than following a rigid checklist.
+
+---
+
+## 2. System Architecture
+
+The Attack system consists of two interconnected grids:
+
+| Component | Structure | Function |
 |---|---|---|
-| **The Determined** | Execution | Progress through action. |
-| **The Disciplined** | Consistency | Protect your commitments. |
-| **The Adaptive** | Adaptation | Understand connections and adjust your approach. |
-| **The Explorer** | Investigation | Explore before committing. |
-| **The Improviser** | Creative Problem-Solving | When one approach fails, discover another. |
-| **The Builder** | Systems and Construction | Build systems that make work easier. |
-| **The Analyst** | Research and Understanding | Understand the underlying principles. |
-| **The Communicator** | Communication and Expression | Understand something well enough to explain it. |
-| **The Strategist** | Risk Awareness and Preparation | Understand the risks before committing resources. |
+| Action Grid | 3 × 3 | Provides nine possible actions |
+| Bridge Grid | 1 × 3 | Connects the three selected actions |
 
-## 2. Attribute System
+Each iteration requires:
 
-Each fighter uses six core attributes.
+- One selection from Column 1.
+- One selection from Column 2.
+- One selection from Column 3.
+- Completion of all three mandatory bridges.
 
-| Attribute | Function | Initial Points |
-|---|---|---:|
-| Power | Capacity to tackle demanding activities. | 7 |
-| Speed | Ability to initiate and execute tasks quickly. | 7 |
-| Precision | Attention to detail and accuracy. | 7 |
-| Defence | Resistance to interruptions and distractions. | 7 |
-| Stamina | Capacity to sustain effort over time. | 7 |
-| Technique | Ability to apply methodologies effectively. | 7 |
+**Selections can change between iterations.**
 
-**Total Initial Attribute Points: 42**
+---
 
-## 3. Moveset System
+## 3. Action Grid
 
-Skills are the fundamental building blocks of Harmless Planning.
+The Action Grid contains three columns, each representing a different stage of intellectual work.
 
-A skill represents an individual productive action or technique.
+| Column 1: Initiation | Column 2: Execution | Column 3: Outcome |
+|---|---|---|
+| **Orient** — Understand the task, subject, and requirements. | **Research** — Find relevant academic sources and information. | **Produce** — Create tangible academic outputs. |
+| **Define** — Establish a specific question or objective. | **Study** — Read, comprehend, and analyze academic material. | **Review** — Evaluate findings, arguments, and work quality. |
+| **Prioritize** — Identify the most important objectives. | **Write** — Develop explanations, arguments, and written content. | **Consolidate** — Organize and integrate acquired knowledge. |
 
-Skills should:
+### Selection Rules
 
-- Have a clear name.
-- Represent one actionable behaviour.
-- Have a practical application.
-- Be independently selectable.
-- Be reusable where appropriate.
-- Have a clear completion condition.
+- Exactly one action must be selected from each column per iteration.
+- Actions are selected according to the current needs of the task.
+- Selections can change in subsequent iterations.
+- No fixed numerical progression is required.
 
-Movesets are collections of skills organised according to a fighter's methodology.
+---
 
-## 4. Attack System
+## 4. Coordinate Identification System
 
-The framework classifies actions into seven move categories:
+Every possible combination receives a unique three-digit identifier.
 
-| Move Category | Function |
+Each digit represents the selected row in its respective column.
+
+| Digit | Represents |
 |---|---|
-| Normal Attack | Basic productive action. |
-| Heavy Attack | Completion of a demanding task segment. |
-| Special Move | Advanced productivity technique. |
-| Defensive Move | Protection against interruptions. |
-| Counter | Change of methodology after a setback. |
-| Recovery Move | Resumption of work after interruption. |
-| Signature Move | Application of a fighter's distinctive methodology. |
+| First digit | Column 1 selection |
+| Second digit | Column 2 selection |
+| Third digit | Column 3 selection |
 
-## 5. Combo System
+### Complete Configuration Matrix
 
-Combos are sequences of skills executed consecutively toward one objective.
+| Coordinate | Column 1 | Column 2 | Column 3 |
+|---|---|---|---|
+| `111` | Orient | Research | Produce |
+| `112` | Orient | Research | Review |
+| `113` | Orient | Research | Consolidate |
+| `121` | Orient | Study | Produce |
+| `122` | Orient | Study | Review |
+| `123` | Orient | Study | Consolidate |
+| `131` | Orient | Write | Produce |
+| `132` | Orient | Write | Review |
+| `133` | Orient | Write | Consolidate |
+| `211` | Define | Research | Produce |
+| `212` | Define | Research | Review |
+| `213` | Define | Research | Consolidate |
+| `221` | Define | Study | Produce |
+| `222` | Define | Study | Review |
+| `223` | Define | Study | Consolidate |
+| `231` | Define | Write | Produce |
+| `232` | Define | Write | Review |
+| `233` | Define | Write | Consolidate |
+| `311` | Prioritize | Research | Produce |
+| `312` | Prioritize | Research | Review |
+| `313` | Prioritize | Research | Consolidate |
+| `321` | Prioritize | Study | Produce |
+| `322` | Prioritize | Study | Review |
+| `323` | Prioritize | Study | Consolidate |
+| `331` | Prioritize | Write | Produce |
+| `332` | Prioritize | Write | Review |
+| `333` | Prioritize | Write | Consolidate |
 
-Combos:
+**Total possible configurations: 27**
 
-- Can emerge naturally during work.
-- Can be constructed before a match.
-- Can be saved as personal presets.
-- May be editable or fixed, depending on the fighter.
-- Remain optional unless a fighter's methodology requires them.
+Coordinates identify configurations, not a mandatory numerical progression.
 
-Different fighters may approach the same objective using different combinations of skills.
-
-## 6. Combat System
-
-Every match begins with a defined opponent.
-
-An opponent represents an objective the user wants to accomplish.
-
-Each opponent contains:
-
-- Name.
-- Description.
-- Difficulty.
-- Health.
-- Requirements.
-- Resources.
-- Victory condition.
-
-### Health and Damage
-
-The system uses two separate health values:
-
-**PLAYER 1 HEALTH**
-
-Represents the remaining allocated time available for an activity.
-
-**PLAYER 2 HEALTH**
-
-Represents the remaining workload required to complete the objective.
-
-**DAMAGE**
-
-Represents measurable progress against PLAYER 2.
-
-Damage can be measured through:
-
-- Completed tasks.
-- Milestones.
-- Time-based work.
-- Demonstrable deliverables.
-- Objective-specific completion criteria.
-
-Users can adjust how health is distributed across an objective.
-
-- **VICTORY:** The objective's completion conditions are satisfied.
-- **DEFEAT:** PLAYER 1's health reaches zero before the objective is completed.
+The individual can move between any configurations as needed.
 
 ---
 
-# Design Principles
+## 5. Bridge Grid
 
-Harmless Planning is built around the following principles:
+The Bridge Grid connects the selected actions into a continuous execution cycle.
 
-1. **Methodological Freedom:** Different fighters can produce different routes to the same objective.
-2. **Modularity:** Large objectives can be separated into smaller, independently executable skills.
-3. **Flexibility:** Skills can be selected and executed without mandatory sequences.
-4. **Customisation:** Players can develop their own movesets and combos.
-5. **Measurable Progress:** Actions should contribute to demonstrable objective completion.
-6. **Adaptability:** Different opponents may require different fighters and methodologies.
+| Bridge | Connection | Purpose |
+|---|---|---|
+| Bridge 1 | Initiation → Execution | Translate the selected objective into an executable action. |
+| Bridge 2 | Execution → Outcome | Transform the work performed into a meaningful result. |
+| Bridge 3 | Outcome → Next Iteration | Evaluate progress and establish the next objective. |
 
----
+### Bridge Rules
 
-# Project Status
-
-**Current development focus:** Core gameplay design and system definition.
-
-### Defined Systems
-
-- [x] Core concept and gameplay terminology.
-- [x] Nine fighter archetypes.
-- [x] Six core attributes.
-- [x] Skill and atomic action system.
-- [x] Move categories.
-- [x] Combo system.
-- [x] Opponent definition.
-- [x] Initial health and damage concepts.
-
-### Remaining Design Work
-
-- [ ] Complete combat rules.
-- [ ] Define attribute calculations and effects.
-- [ ] Define health and damage calculations.
-- [ ] Define round and match mechanics.
-- [ ] Define defensive and recovery mechanics.
-- [ ] Develop progression and experience systems.
-- [ ] Define game modes.
-- [ ] Develop fighter-specific movesets.
-- [ ] Define application functionality and interface.
+- All three bridges are mandatory.
+- Bridges represent transitions rather than additional action selections.
+- Each bridge must be completed before proceeding.
+- Bridge 3 determines the direction of the next iteration.
 
 ---
 
-# Project Philosophy
+## 6. Iteration Lifecycle
 
-**Define your opponent. Select your fighter. Choose your attacks. Execute your work. Defeat your opponent.**
+One complete iteration follows this sequence:
+
+1. Select an action from Column 1.
+2. Complete Bridge 1.
+3. Select an action from Column 2.
+4. Complete Bridge 2.
+5. Select an action from Column 3.
+6. Complete Bridge 3.
+7. Determine whether another iteration is required.
+
+```mermaid
+flowchart TD
+    A["Select Column 1 Action"] --> B["Bridge 1"]
+    B --> C["Select Column 2 Action"]
+    C --> D["Bridge 2"]
+    D --> E["Select Column 3 Action"]
+    E --> F["Bridge 3"]
+    F --> G{"Task Complete?"}
+    G -->|No| H["Choose New Configuration"]
+    H --> A
+    G -->|Yes| I["End Attack Loop"]
+```
+
+The individual can begin a new iteration with an entirely different coordinate.
+
+---
+
+## 7. Practical Application — Academic Research
+
+**Example task:** Research the effects of social media on academic performance.
+
+| Iteration | Coordinate | Actions | Expected Result |
+|---|---|---|---|
+| 1 | `111` | Orient → Research → Produce | Research scope and initial findings |
+| 2 | `222` | Define → Study → Review | Deeper understanding and evaluated evidence |
+| 3 | `313` | Prioritize → Research → Consolidate | Organized research themes |
+| 4 | `231` | Define → Write → Produce | Drafted research argument |
+
+The sequence is illustrative. The individual chooses each configuration according to the current needs of the task.
+
+---
+
+## 8. Interruption and Resumption
+
+The system must preserve execution state so that interruptions do not require restarting the entire iteration.
+
+### Checkpoint Information
+
+Each checkpoint should record:
+
+- Task identification.
+- Current iteration number.
+- Current coordinate.
+- Current action.
+- Execution status.
+- Last completed operation.
+- Exact working position.
+- Immediate next action.
+- Relevant working notes and references.
+
+### Execution States
+
+| State | Meaning |
+|---|---|
+| `PENDING` | Not yet started |
+| `ACTIVE` | Currently being performed |
+| `PAUSED` | Temporarily interrupted |
+| `COMPLETED` | Successfully finished |
+
+### Example Checkpoint
+
+```yaml
+task: "Research social media and academic performance"
+
+iteration: 2
+coordinate: "222"
+
+current_action: "Study"
+status: "PAUSED"
+
+last_completed:
+  - Read introduction
+  - Read literature review
+  - Read methodology
+
+working_position:
+  section: "Results"
+  next_action: "Extract reported findings"
+
+notes:
+  - "Investigate relationship between usage and grades"
+  - "Compare findings across academic papers"
+```
+
+Upon returning, the individual resumes from the saved working position.
+
+---
+
+## 9. Design Principles
+
+1. **Modularity:** Actions are independently selectable.
+2. **Adaptability:** Configurations can change between iterations.
+3. **Continuity:** Mandatory bridges connect actions.
+4. **Repeatability:** Iterations continue until the task is complete.
+5. **Resumability:** Checkpoints preserve working context.
+6. **Measurable Progress:** Each iteration should contribute a meaningful result.
+
+---
+
+## 10. Prototype Summary
+
+| Design Element | Specification |
+|---|---|
+| Persona | Academic |
+| Specialization | Attack |
+| Purpose | Complete demanding intellectual tasks |
+| Action Grid | 3 × 3 |
+| Available Actions | 9 |
+| Possible Configurations | 27 |
+| Bridge Grid | 1 × 3 |
+| Mandatory Bridges | 3 |
+| Selection Frequency | Every iteration |
+| Numerical Progression | Nonlinear |
+| Execution Model | Repeatable loop |
+| Interruption Handling | Checkpoint and resume |
+
+---
+
+## Development Roadmap
+
+- [ ] Refine individual action definitions.
+- [ ] Specify bridge operations in detail.
+- [ ] Establish iteration completion criteria.
+- [ ] Define task completion conditions.
+- [ ] Develop the Student Focus.
+- [ ] Develop Defense and Support specializations.
+
+---
+
+**Design Status:** Initial Structure Established
+
+*Academic Persona — Attack Specialization · Prototype 01*
