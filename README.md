@@ -1,514 +1,281 @@
+# ATTACK
+## Academic Execution System
 
-# Academic Persona
-## Attack Specialization
-
-**System Design & Paper Prototype Documentation**
-
-> A repeatable execution system for completing demanding academic tasks involving learning, research, and sustained intellectual work.
-
----
-
-## Table of Contents
-
-1. [Concept Overview](#1-concept-overview)
-2. [System Architecture](#2-system-architecture)
-3. [Action Grid](#3-action-grid)
-4. [Coordinate System](#4-coordinate-system)
-5. [Bridge Grid](#5-bridge-grid)
-6. [Iteration Lifecycle](#6-iteration-lifecycle)
-7. [Practical Application](#7-practical-application)
-8. [Interruption and Resumption](#8-interruption-and-resumption)
-9. [Pedagogical Design](#9-pedagogical-design)
-10. [First Row Prototype](#10-first-row-prototype)
-11. [First Row: Action and Deliverable Sequence](#11-first-row-action-and-deliverable-sequence)
-12. [Design Decisions](#12-design-decisions)
-13. [Open Questions](#13-open-questions)
-14. [Next Development Step](#14-next-development-step)
+**Project Status:** Paper Prototype — In Development  
+**Version:** 1.0  
+**Project Category:** Educational Technology / Academic Productivity  
+**Persona:** Academic  
+**Specialization:** Attack
 
 ---
 
-# 1. Concept Overview
+## 1. Project Overview
 
-The Attack Specialization is a repeatable execution system designed to help students complete demanding intellectual tasks requiring sustained concentration, learning, and research.
+Attack is a structured academic execution system designed to help students approach, organize, and complete demanding academic assignments.
 
-It operates through a configurable sequence of intellectual activities connected by mandatory deliverables.
+The system breaks complex academic work into manageable intellectual activities connected by mandatory deliverables. Students progress through a repeatable execution process, producing and preserving tangible academic work throughout the assignment.
 
-Students can adapt their sequence of activities as their understanding of a task develops.
+Attack is designed to support sustained academic engagement, structured research, incremental writing, and continuity when work is interrupted.
 
-**Core principle:** Progress through repeated, purposeful iterations rather than following a rigid checklist.
+The long-term objective is to translate the system into an accessible digital platform that guides students through complex academic tasks using a consistent, repeatable framework.
 
-### Design Objectives
+## 2. Problem Statement
 
-- Provide clear actions for students to perform.
-- Define the expected outcome of each action.
-- Connect actions through tangible deliverables.
-- Allow different action combinations between iterations.
-- Preserve working progress when interrupted.
-- Support eventual implementation as a website interface.
+Complex academic assignments often require students to coordinate multiple activities, including:
 
----
+- Understanding assignment requirements.
+- Identifying research questions.
+- Locating and evaluating sources.
+- Reading and analyzing information.
+- Organizing research findings.
+- Developing written arguments.
+- Comparing evidence.
+- Producing and reviewing final submissions.
 
-# 2. System Architecture
+These activities can become difficult to manage when students lack a clear process for organizing their work.
 
-The Attack system consists of two interconnected grids.
+Interruptions create an additional challenge. Students may return to an assignment without remembering what they were doing, where they stopped, or what they should do next.
 
-| Component | Structure | Function |
+Attack addresses these challenges through structured activities, tangible deliverables, progressive document development, and a checkpoint-based resumption process.
+
+## 3. Project Objectives
+
+Attack aims to:
+
+1. Break complex academic assignments into manageable activities.
+2. Provide clear, sequential instructions.
+3. Establish measurable outcomes for each activity.
+4. Require tangible deliverables throughout the execution process.
+5. Maintain a continuously developing academic artifact.
+6. Support changes in activity selection as assignments evolve.
+7. Preserve progress across interruptions.
+8. Establish a framework that can eventually be implemented as educational software.
+
+## 4. System Architecture
+
+Attack consists of two interconnected grids.
+
+### 4.1 Action Grid
+
+The Action Grid contains nine intellectual activities arranged into three columns and three rows.
+
+| Initiation | Execution | Outcome |
 |---|---|---|
-| Action Grid | 3 × 3 | Provides nine possible intellectual activities |
-| Bridge Grid | 1 × 3 | Connects activities through mandatory deliverables |
-
-Each iteration requires:
-
-1. One action selected from Column 1.
-2. One deliverable completed through Bridge 1.
-3. One action selected from Column 2.
-4. One deliverable completed through Bridge 2.
-5. One action selected from Column 3.
-6. One deliverable completed through Bridge 3.
-
-Selections can change between iterations.
-
----
-
-# 3. Action Grid
-
-The Action Grid contains nine possible actions organized into three columns.
-
-Each column represents a different stage of intellectual work.
-
-| Column 1 | Column 2 | Column 3 |
-|---|---|---|
-| **Initiation** | **Execution** | **Outcome** |
 | Orient | Research | Produce |
 | Define | Study | Review |
 | Prioritize | Write | Consolidate |
 
-### Column 1 — Initiation
+Each column represents a different stage of academic work.
 
-Establish what needs to be accomplished.
+**Initiation:** Understand the assignment, establish objectives, and identify priorities.
 
-| Action | Purpose |
+**Execution:** Conduct research, study information, and develop written content.
+
+**Outcome:** Produce academic outputs, evaluate work, and consolidate knowledge.
+
+### 4.2 Selection Rules
+
+- One action is selected from each column per iteration.
+- Every iteration includes three mandatory bridges.
+- Activities are performed from left to right.
+- Selections may change between iterations.
+- The three-column, three-row architecture produces 27 possible configurations.
+
+Each configuration receives a three-digit identifier.
+
+Example:
+
+`111 = Orient → Research → Produce`
+
+### 4.3 Bridge Grid
+
+The Bridge Grid connects intellectual activities through mandatory deliverables.
+
+| Bridge | Purpose |
 |---|---|
-| Orient | Understand the task, subject, and requirements. |
-| Define | Establish a specific question or objective. |
-| Prioritize | Identify the most important objectives. |
+| Bridge 1 | Establish the initial working document. |
+| Bridge 2 | Integrate research findings and supporting evidence. |
+| Bridge 3 | Consolidate progress and preserve the developing artifact. |
 
-### Column 2 — Execution
+Bridges ensure that academic work accumulates throughout the execution process.
 
-Perform the intellectual work necessary to accomplish the task.
+They are essential to the system's continuity and deliverable-based progression.
 
-| Action | Purpose |
+## 5. The Growing Academic Artifact
+
+A central design principle of Attack is that students continuously develop the final product.
+
+Rather than completing activities that leave results scattered across unrelated notes, students preserve their work in a growing academic artifact.
+
+Depending on the assignment, this artifact may include:
+
+- A primary written document.
+- Research records.
+- Supporting evidence.
+- Source references.
+- Additional academic materials.
+
+Each iteration contributes to the same developing body of work.
+
+The final submission emerges through successive stages of research, writing, review, and consolidation.
+
+## 6. Research and Deliverable Management
+
+Attack uses a repeatable research process.
+
+Students investigate one subject at a time and record their findings using a standardized research structure.
+
+The proposed research sequence is:
+
+1. Identify the research subject.
+2. Locate authoritative sources.
+3. Read and analyze relevant information.
+4. Extract findings.
+5. Record evidence and source information.
+6. Verify the findings.
+7. Identify unanswered questions.
+8. Complete the research record.
+9. Proceed to the next subject.
+
+The resulting research records can be consolidated into a cohesive dataset for subsequent academic writing.
+
+## 7. Pomodoro Execution Structure
+
+Attack activities are performed during designated Pomodoro work sessions.
+
+The two systems have distinct functions:
+
+- Attack determines what intellectual work must be completed.
+- Pomodoro provides the time structure for performing that work.
+
+An activity is considered complete when its intended outcome has been achieved, not simply when a work session ends.
+
+Students may require multiple work sessions to complete an activity or deliverable.
+
+## 8. Continuity and Resumption
+
+Attack incorporates a checkpoint system to preserve the student's working position.
+
+Each checkpoint records:
+
+| Field | Description |
 |---|---|
-| Research | Find relevant academic sources and information. |
-| Study | Read, comprehend, and analyze academic material. |
-| Write | Develop explanations, arguments, and written content. |
+| Assignment | Current academic assignment |
+| Iteration | Current execution cycle |
+| Coordinate | Selected Action Grid configuration |
+| Current action | Activity being performed |
+| Status | Pending, Active, Paused, Completed |
+| Last completed operation | Most recent completed task |
+| Working position | Exact location in the working document |
+| Next action | Immediate next operation |
+| Working notes | Relevant information and references |
 
-### Column 3 — Outcome
+This allows students to return to their work without reconstructing their previous progress.
 
-Transform intellectual work into meaningful results.
+## 9. Instructional Design Principles
 
-| Action | Purpose |
+Attack is being developed around several instructional requirements.
+
+**Accessibility:** Instructions must be understandable regardless of age, nationality, or previous academic experience.
+
+**Directness:** Instructions use clear, imperative language.
+
+**Manageable tasks:** Complex activities are divided into smaller operations.
+
+**Visible outcomes:** Every activity and bridge produces identifiable progress.
+
+**Consistency:** Repeated activities follow standardized procedures.
+
+**Continuity:** Work is preserved and accumulated rather than repeatedly restarted.
+
+**Outcome-based progression:** Advancement depends on achieving the intended result.
+
+## 10. Current Prototype
+
+Attack is currently being developed as a paper prototype.
+
+The first configuration under development is:
+
+`111 — Orient → Research → Produce`
+
+The initial working assignment used to test the system concerns New York State school safety laws.
+
+The assignment investigates:
+
+- Education Law Section 803-a.
+- Education Law Section 804.
+- Education Law Section 806.
+- Education Law Section 808.
+- NYC Public Schools policies and procedures.
+- Rochester City School District policies and procedures.
+
+The required final product includes an explanation of the laws, district research, a comparison of policies and procedures, teacher responsibilities, and references.
+
+This assignment provides a practical environment for testing document creation, research organization, deliverable integration, and execution continuity.
+
+## 11. Development Roadmap
+
+The project is being developed incrementally.
+
+| Component | Current status |
 |---|---|
-| Produce | Create tangible academic outputs. |
-| Review | Evaluate findings, arguments, and work quality. |
-| Consolidate | Organize and integrate acquired knowledge. |
+| Academic Persona | Established |
+| Action Grid | Established |
+| Bridge Grid | Established |
+| Iteration structure | Established |
+| Pomodoro principle | Established |
+| Bridge 1 procedure | Initial prototype |
+| Research process | Proposed |
+| Standardized research records | Under development |
+| Bridge 2 | Under development |
+| Bridge 3 | Under development |
+| Checkpoint system | Established in principle |
+| Digital implementation | Future development |
 
-### Selection Rule
+### Immediate Development Priorities
 
-Exactly one action must be selected from each column per iteration.
+1. Validate the Bridge 1 document-creation procedure.
+2. Test the standardized research record.
+3. Develop Bridge 2 and its completion criteria.
+4. Develop Bridge 3 and its integration procedure.
+5. Test the complete first-row execution cycle.
+6. Evaluate interruption and resumption.
+7. Refine the paper prototype before digital implementation.
 
----
+## 12. Future Development
 
-# 4. Coordinate System
+The long-term vision is to translate Attack into a digital platform.
 
-Every possible combination receives a unique three-digit identifier.
+Potential capabilities include:
 
-Each digit represents the selected row in its respective column.
+- Interactive Action Grid.
+- Guided activity instructions.
+- Integrated working documents.
+- Research record management.
+- Deliverable tracking.
+- Execution checkpoints.
+- Progress preservation and resumption.
+- Iteration management.
 
-| Digit | Represents |
-|---|---|
-| First digit | Selected action in Column 1 |
-| Second digit | Selected action in Column 2 |
-| Third digit | Selected action in Column 3 |
+These capabilities are development objectives, not claims about features already implemented.
 
-### Complete Configuration Matrix
+## 13. Project Philosophy
 
-| Coordinate | Column 1 | Column 2 | Column 3 |
-|---|---|---|---|
-| `111` | Orient | Research | Produce |
-| `112` | Orient | Research | Review |
-| `113` | Orient | Research | Consolidate |
-| `121` | Orient | Study | Produce |
-| `122` | Orient | Study | Review |
-| `123` | Orient | Study | Consolidate |
-| `131` | Orient | Write | Produce |
-| `132` | Orient | Write | Review |
-| `133` | Orient | Write | Consolidate |
-| `211` | Define | Research | Produce |
-| `212` | Define | Research | Review |
-| `213` | Define | Research | Consolidate |
-| `221` | Define | Study | Produce |
-| `222` | Define | Study | Review |
-| `223` | Define | Study | Consolidate |
-| `231` | Define | Write | Produce |
-| `232` | Define | Write | Review |
-| `233` | Define | Write | Consolidate |
-| `311` | Prioritize | Research | Produce |
-| `312` | Prioritize | Research | Review |
-| `313` | Prioritize | Research | Consolidate |
-| `321` | Prioritize | Study | Produce |
-| `322` | Prioritize | Study | Review |
-| `323` | Prioritize | Study | Consolidate |
-| `331` | Prioritize | Write | Produce |
-| `332` | Prioritize | Write | Review |
-| `333` | Prioritize | Write | Consolidate |
+Attack is based on a simple principle:
 
-**Total possible configurations: 27**
+**Academic progress should be structured, visible, cumulative, and resumable.**
 
-Coordinates identify configurations, not a mandatory numerical progression.
+Students should always know what they are doing, what they must produce, whether they have completed the task, and what comes next.
 
-Students can move between any configurations according to the needs of their task.
+The system is intended to make demanding academic work more manageable through a consistent process that transforms complex assignments into achievable intellectual activities.
 
 ---
 
-# 5. Bridge Grid
+## Project Information
 
-The Bridge Grid connects the three selected actions through deliverables.
+**Project:** Attack — Academic Execution System  
+**Development Stage:** Paper Prototype  
+**Version:** 1.0  
+**Documentation:** Research & Design Continuity Document and Academic Execution Manual
 
-A bridge is not simply an instruction to move forward.
-
-**A bridge represents a deliverable that must be produced before proceeding to the next stage.**
-
-| Bridge | Connection | Function |
-|---|---|---|
-| Bridge 1 | Column 1 → Column 2 | Establish the deliverable needed to begin execution. |
-| Bridge 2 | Column 2 → Column 3 | Establish the deliverable resulting from execution. |
-| Bridge 3 | Column 3 → Next Iteration | Record the outcome and establish continuity. |
-
-### Bridge Rules
-
-- All three bridges are mandatory.
-- Bridges connect activities rather than represent additional action selections.
-- Each bridge must produce a meaningful deliverable.
-- Bridge 3 preserves the result of the current iteration and informs the next one.
-
-The exact deliverables depend on further refinement of the system.
-
----
-
-# 6. Iteration Lifecycle
-
-An iteration is one complete execution cycle.
-
-The student follows this sequence:
-
-1. Select an action from Column 1.
-2. Produce the Bridge 1 deliverable.
-3. Select an action from Column 2.
-4. Produce the Bridge 2 deliverable.
-5. Select an action from Column 3.
-6. Produce the Bridge 3 deliverable.
-7. Determine whether another iteration is necessary.
-
-The next iteration can use a completely different coordinate.
-
-### Execution Flow
-
-```mermaid
-flowchart TD
-    A["Select Column 1 Action"] --> B["Bridge 1 Deliverable"]
-    B --> C["Select Column 2 Action"]
-    C --> D["Bridge 2 Deliverable"]
-    D --> E["Select Column 3 Action"]
-    E --> F["Bridge 3 Deliverable"]
-    F --> G{"Task Complete?"}
-    G -->|No| H["Select New Configuration"]
-    H --> A
-    G -->|Yes| I["End Execution"]
-```
-
----
-
-# 7. Practical Application
-
-**Example task:** Research the effects of social media on academic performance.
-
-An illustrative sequence could be:
-
-| Iteration | Coordinate | Actions | Expected Result |
-|---|---|---|---|
-| 1 | `111` | Orient → Research → Produce | Research scope and initial findings |
-| 2 | `222` | Define → Study → Review | Deeper understanding and evaluated evidence |
-| 3 | `313` | Prioritize → Research → Consolidate | Organized research themes |
-| 4 | `231` | Define → Write → Produce | Drafted research argument |
-
-The student chooses each configuration according to the current needs of the task.
-
-The sequence is not fixed.
-
----
-
-# 8. Interruption and Resumption
-
-The system must preserve execution state so that interruptions do not require restarting the entire iteration.
-
-### Checkpoint Information
-
-Each checkpoint should record:
-
-- Task identification.
-- Current iteration number.
-- Current coordinate.
-- Current action.
-- Execution status.
-- Last completed operation.
-- Exact working position.
-- Immediate next action.
-- Relevant working notes and references.
-
-### Execution States
-
-| State | Meaning |
-|---|---|
-| `PENDING` | Not yet started |
-| `ACTIVE` | Currently being performed |
-| `PAUSED` | Temporarily interrupted |
-| `COMPLETED` | Successfully finished |
-
-### Example Checkpoint
-
-```yaml
-task: "Research social media and academic performance"
-
-iteration: 2
-coordinate: "222"
-
-current_action: "Study"
-status: "PAUSED"
-
-last_completed:
-  - Read introduction
-  - Read literature review
-  - Read methodology
-
-working_position:
-  section: "Results"
-  next_action: "Extract reported findings"
-
-notes:
-  - "Investigate relationship between usage and grades"
-  - "Compare findings across academic papers"
-```
-
-Upon returning, the student resumes from the saved working position.
-
----
-
-# 9. Pedagogical Design
-
-The system is being developed as a student-facing learning and execution guide.
-
-Its language must be clear, concise, and action-oriented.
-
-Every action must communicate three things:
-
-| Element | Question |
-|---|---|
-| Action | What should the student do? |
-| Instructions | How should the student perform the action? |
-| Outcome | What should the student have achieved? |
-
-### Progression Principle
-
-Students should never have to guess:
-
-- What they are supposed to do.
-- How they should do it.
-- What result they should produce.
-- What deliverable is required before proceeding.
-
-Progression depends on achieving the intended outcome, not simply spending a certain amount of time on an activity.
-
-### Development Method
-
-The system is currently being developed through a paper prototype.
-
-Development proceeds one row at a time, moving from left to right.
-
-The first row must be validated before designing subsequent rows.
-
----
-
-# 10. First Row Prototype
-
-The first row is identified by coordinate `111`.
-
-It follows the sequence:
-
-**C1:1R → C2:1R → C3:1R**
-
-| Position | Action | Purpose |
-|---|---|---|
-| `C1:1R` | **Orient** | Understand the assignment and identify what needs to be accomplished. |
-| `C2:1R` | **Research** | Find and examine academic sources relevant to the research objective. |
-| `C3:1R` | **Produce** | Transform research findings into organized notes or written material. |
-
-### C1:1R — ORIENT
-
-**Understand what you need to accomplish.**
-
-- Read the task instructions.
-- Identify the subject and expected result.
-- Determine what you already know.
-
-**Expected outcome:** A clear understanding of the task.
-
-### C2:1R — RESEARCH
-
-**Find information that helps you accomplish the task.**
-
-- Search for relevant academic sources.
-- Read relevant material.
-- Identify useful information.
-
-**Expected outcome:** Relevant information to work with.
-
-### C3:1R — PRODUCE
-
-**Turn the information you gathered into something useful.**
-
-- Write down your findings.
-- Summarize important ideas.
-- Record relevant evidence.
-
-**Expected outcome:** A tangible research result.
-
----
-
-# 11. First Row: Action and Deliverable Sequence
-
-The bridges for the first row have been proposed as specific deliverables.
-
-This creates the following progression:
-
-**Activity → Deliverable → Activity → Deliverable → Activity → Deliverable**
-
-| Sequence | Component | Action / Deliverable | Expected Result |
-|---|---|---|---|
-| 1 | `C1:1R` | **ORIENT** — Understand the assignment and identify what needs to be accomplished. | Clear understanding of the task |
-| 2 | Bridge 1 | **RESEARCH QUESTION** — Translate the assignment into a question or objective to investigate. | Defined research question |
-| 3 | `C2:1R` | **RESEARCH** — Find and examine relevant academic sources. | Relevant information |
-| 4 | Bridge 2 | **RESEARCH FINDINGS** — Extract relevant findings and supporting evidence. | Collection of research findings |
-| 5 | `C3:1R` | **PRODUCE** — Transform findings into organized notes or written material. | Tangible research material |
-| 6 | Bridge 3 | **RESEARCH OUTPUT** — Document the result so it can inform the next iteration. | Recorded research output |
-
-### First-Row Flow
-
-```mermaid
-flowchart TD
-    A["C1:1R — ORIENT"]
-    --> B["Bridge 1 — Research Question"]
-    --> C["C2:1R — RESEARCH"]
-    --> D["Bridge 2 — Research Findings"]
-    --> E["C3:1R — PRODUCE"]
-    --> F["Bridge 3 — Research Output"]
-    --> G["Next Iteration"]
-```
-
-### Proposed Bridge Deliverables
-
-**Bridge 1 — Research Question**
-
-The student translates their understanding of the assignment into a clearly defined question or objective to investigate.
-
-**Bridge 2 — Research Findings**
-
-The student collects relevant findings and supporting evidence from academic sources.
-
-**Bridge 3 — Research Output**
-
-The student documents the result of their work so it can inform the next iteration.
-
-These deliverables are initial proposals and remain subject to refinement.
-
----
-
-# 12. Design Decisions
-
-| Design Element | Current Decision |
-|---|---|
-| Persona | Academic |
-| Specialization | Attack |
-| Development method | Paper prototype |
-| Working direction | Left to right |
-| Development progression | Row by row |
-| Action Grid | 3 × 3 |
-| Available Actions | 9 |
-| Possible Configurations | 27 |
-| Bridge Grid | 1 × 3 |
-| Mandatory Bridges | 3 |
-| Selection Frequency | Every iteration |
-| Numerical Progression | Nonlinear |
-| Execution Model | Repeatable loop |
-| Action Descriptions | Clear and concise instructions |
-| Action Outcomes | Explicitly defined |
-| Bridge Function | Deliverables between columns |
-| Progression | Outcome-based |
-| Interruption Handling | Checkpoint and resume |
-| Website Implementation | Future consideration |
-
----
-
-# 13. Open Questions
-
-The following questions remain unresolved:
-
-1. Should bridge deliverables change depending on the selected actions, or should each bridge have a universal deliverable?
-2. What specific deliverables should connect the other action combinations?
-3. How should Bridge 3 prepare the student for the next iteration?
-4. How should checkpoints preserve progress within an action or deliverable?
-5. What criteria determine whether an iteration is successfully completed?
-
-These questions will be addressed progressively rather than all at once.
-
----
-
-# 14. Next Development Step
-
-Continue refining **Row 1 (`111`)**.
-
-The immediate priority is to validate:
-
-- The three selected actions.
-- The clarity of their instructions.
-- Their expected outcomes.
-- The three corresponding bridge deliverables.
-- The progression from one activity to the next.
-
-No additional rows should be developed until the first row has a clear and workable pedagogical sequence.
-
----
-
-## Development Status
-
-| Component | Status |
-|---|---|
-| Initial system architecture | Established |
-| 3 × 3 Action Grid | Established |
-| 27 configurations | Established |
-| Mandatory Bridge Grid | Established |
-| Iteration lifecycle | Established |
-| Interruption and resumption concept | Established |
-| Pedagogical requirements | Established |
-| First-row actions | Initial prototype |
-| First-row bridge deliverables | Under refinement |
-| Remaining action rows | Not yet developed |
-| Website implementation | Future consideration |
-
-**Current Focus:** Validate the first row and its deliverable-based bridges.
-
-**Future Development:** Refine remaining action definitions, specify bridge operations, establish iteration completion criteria, and develop the Student Focus.
-
----
-
-*Academic Persona · Attack Specialization · System Design Documentation*
+**Status:** Active Development
